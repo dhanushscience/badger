@@ -21,7 +21,8 @@ Badger looks for new versions here about twice a day and tells you when there is
 - Turns what you say into tasks and habits. This needs your own free Gemini key, added in Settings. Everything else works without one.
 - Speak from the lock screen. Without a connection, your words are kept and planned later.
 - Reminders and alarms with Honey, and a good morning with today's plan.
-- Streaks, checklists, timers, places and a home screen widget.
+- A month calendar, categories that count what you've done, and a daily quote.
+- Streaks, checklists, timers, places and home screen widgets, each with its own theme.
 - Keeps apps you choose closed until a plan is done.
 
-Your plans stay on your phone. There is no account. While a Gemini key is saved, the words you want planned go to Google.
+Your plans stay on your phone. There is no account. While a Gemini key is saved, the words you want planned and the topics you pick for quotes go to Google.
