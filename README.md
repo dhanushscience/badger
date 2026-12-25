@@ -4,6 +4,8 @@ Say your plans out loud, and let Honey the honey badger hold you to them.
 
 **[Download the newest Badger](https://github.com/dhanushscience/badger/releases/latest)** (Android 8 or newer)
 
+See what it does: **[dhanushscience.github.io/badger](https://dhanushscience.github.io/badger/)**
+
 ## Install
 
 1. Open the link above on your phone and download the `.apk` file.
