@@ -18,11 +18,12 @@ Badger looks for new versions here about twice a day and tells you when there is
 
 ## What it does
 
-- Turns what you say into tasks and habits. This needs your own free Gemini key, added in Settings. Everything else works without one.
-- Speak from the lock screen. Without a connection, your words are kept and planned later.
-- Reminders and alarms with Honey, and a good morning with today's plan and words for how you feel.
+- Turns what you say into tasks and habits, with your own free Gemini key or with a Gemma model on your phone, which works without the internet. Both are under More → Voice. Everything else works without them.
+- Keeps your ideas as notes: say one, and it is in that day's notes, with a reminder if you mention one.
+- Speak from the lock screen. Without a connection, what you say is kept and sorted later.
+- Reminders, alarms with Honey, a daily summary, and a morning alarm that leads to today's plan and words for how you feel.
 - A month calendar, categories that count what you've done, and a daily quote.
 - Streaks, checklists, timers, places and home screen widgets, each with its own theme.
 - Keeps apps you choose closed until a plan is done.
 
-Your plans stay on your phone. There is no account. While a Gemini key is saved, the words you want planned and the topics you pick for quotes go to Google.
+Your plans and notes stay on your phone. There is no account. While a Gemini key is saved, what you say goes to Google's Gemini as a recording, and so do the words you type to have them planned and the topics you pick for quotes. Badger tells you before the first recording, and More → Voice has a switch to send only the words.
