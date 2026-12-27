@@ -71,15 +71,16 @@ const made = [
   [['Reminder', 'Call the dentist', 'Tomorrow, 10:00']],
   [['Note', 'An app where neighbours swap seeds.', "It's in today's notes"]],
   [['Note', 'I met Asha. She wants the photos by Monday.', "It's in today's notes"], ['Suggested reminder', 'Send Asha the photos', 'Monday, pick a time', 'Add']],
+  [['Cancel this?', 'Call the dentist', 'Tomorrow, 10:00', 'Yes, cancel it', 'Cancelled']],
 ]
 let hearing = 0
-function card([kind, title, when, button]) {
+function card([kind, title, when, button, after = 'Added']) {
   const c = document.createElement('div')
   c.className = 'card'
   for (const [tag, text] of [['small', kind], ['b', title], ['span', when]]) c.append(Object.assign(document.createElement(tag), { textContent: text }))
   if (button) {
     const add = Object.assign(document.createElement('button'), { textContent: button })
-    add.onclick = () => { add.textContent = 'Added'; add.disabled = true; splash(add, 7); honey('#ear').set('cool', 1).hop() }
+    add.onclick = () => { add.textContent = after; add.disabled = true; splash(add, 7); honey('#ear').set('cool', 1).hop() }
     c.append(add)
   }
   return c
@@ -137,18 +138,75 @@ $('#try').onclick = e => {
   if (mood === 'cheer') splash(h.svg)
 }
 
+// 22:00, a plan that ends with a question.
+$('.learn').onsubmit = e => {
+  e.preventDefault()
+  const words = $('#learned').value.trim(), h = honey('.asleep')
+  if (!words) { say($('#kept'), 'One word is enough.'); return $('#learned').focus() }
+  h.set('cheer', 1).hop()
+  splash(h.svg, 16)
+  $('#kept').textContent = `Done! "${words}" stays with today.`
+  setTimeout(() => h.set('sleep'), 3200)
+}
+
+// Day 1 to 365, with five things done a day. The goals, names and points are the ones in the app.
+const ways = [
+  [n => Math.ceil(n / 5), n => n === 1 ? 'The first thing is done. It begins!' : `${n} things done.`, { 1: 'First drop', 10: 'Sweet tooth', 50: 'Half a jar', 100: 'Full jar', 250: 'Honey cellar', 500: 'Busy paws', 1000: 'A thousand drops' }],
+  [n => Math.ceil(n / 10) * 7, n => `${n} things done on weekends.`, { 10: 'Weekend digger', 50: 'Weekend hero' }],
+  [n => n, n => n === 1 ? 'Everything done, a whole day long.' : `Everything done on ${n} days.`, { 1: 'Clean sweep', 10: 'Spotless', 50: 'Polished', 100: 'Golden days' }],
+  [() => 1, n => `${n} things done in a single day.`, { 5: 'Big appetite' }],
+  [n => n, n => `${n} days in a row.`, { 3: 'Warm paws', 7: 'One whole week', 14: 'Fortnight', 30: 'Full moon', 60: 'Stubborn', 100: 'Unstoppable', 200: 'Thick skin', 365: 'Around the sun' }],
+]
+const won = ways.flatMap(([when, how, names]) => Object.entries(names).map(([n, name]) => ({ day: when(+n), name, how: how(+n) }))).sort((a, b) => a.day - b.day)
+const ranks = [[30, 'Legend'], [23, 'Guardian'], [17, 'Fearless badger'], [12, 'Night prowler'], [8, 'Honey hunter'], [5, 'Digger'], [3, 'Sniffer'], [0, 'Curious cub']]
+let last
+function ahead() {
+  const d = +$('#days').value, got = won.filter(w => w.day <= d), new_ = got.at(-1), points = d * 50 + got.length * 50
+  let level = 1
+  while (50 * (level + 1) * level <= points) level++
+  $('#day').textContent = d
+  $('#rank').textContent = ranks.find(([from]) => level >= from)[1]
+  $('#level').textContent = `Level ${level}`
+  $('#sums').textContent = `${(d * 5).toLocaleString('en')} things done, ${got.length} achievements`
+  $('#badge').textContent = new_.name
+  $('#how').textContent = new_.how
+  if (last && last !== new_.name) honey('#star').hop()
+  last = new_.name
+}
+$('#days').oninput = ahead
+ahead()
+$$('[data-wall]').forEach(b => b.onclick = () => {
+  $$('[data-wall]').forEach(o => o.setAttribute('aria-pressed', o === b))
+  $('#poster').className = `poster ${b.dataset.wall}`
+})
+const looks = ['cool', 'eager', 'angry', 'sleep', 'cheer']
+let look = 0
+$('[data-face]').onclick = () => honey('#star').set(looks[look++ % looks.length]).hop()
+
 // The edges drip once they are seen, and the jar at the top fills while the day goes by.
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target) } }), { threshold: .08 })
 $$('section, footer').forEach(s => seen.observe(s))
-const jar = $('.jar'), clock = $('.clock'), day = $$('[data-time]')
+const jar = $('.jar'), clock = $('.clock'), day = $$('[data-time], [data-day]'), path = $('.path'), walker = $('.walker')
 const minutes = t => { const [h, m] = t.split(':'); return h * 60 + +m }
 function scroll() {
   const mid = scrollY + innerHeight / 2, end = $('#get').offsetTop
   jar.classList.toggle('on', scrollY > innerHeight * .5)
   jar.style.setProperty('--day', Math.min(1, scrollY / (end - innerHeight * .2)).toFixed(3))
-  const i = day.reduce((last, s, n) => s.offsetTop <= mid ? n : last, -1), here = day[Math.max(0, i)], next = day[i + 1], from = minutes(here.dataset.time)
+  // Honey walks along underneath, and is there when the page asks for the first day.
+  const from0 = $('#why').offsetTop, way = Math.max(0, Math.min(1, (mid - from0) / (end - from0)))
+  path.classList.toggle('on', mid > from0 && mid < end)
+  path.style.setProperty('--way', way.toFixed(4))
+  if (!calm.matches) walker.style.setProperty('--step', `${(Math.sin(scrollY / 34) * 7).toFixed(1)}deg`)
+  const filled = Math.round(way * 10) / 10
+  if (honey('#walker').fill !== filled) honey('#walker').set('eager', filled)
+  const i = day.reduce((last, s, n) => s.offsetTop <= mid ? n : last, -1), here = day[Math.max(0, i)], next = day[i + 1], from = here.dataset.time ? minutes(here.dataset.time) : 0
   // It stands still while somebody reads, and runs on towards the next part.
   const part = i < 0 || !next ? 0 : Math.max(0, (mid - here.offsetTop) / here.offsetHeight * 3 - 2)
+  if (here.dataset.day || next?.dataset.day) {
+    const a = +(here.dataset.day || 1), b = +(next?.dataset.day || a), d = Math.round(a + (b - a) * part)
+    clock.textContent = d === 1 ? here.dataset.time : `Day ${d}`
+    return
+  }
   const now = Math.round((from + (next ? (minutes(next.dataset.time) - from) * part : 0)) / 5) * 5
   clock.textContent = `${`${Math.floor(now / 60)}`.padStart(2, '0')}:${`${now % 60}`.padStart(2, '0')}`
 }
