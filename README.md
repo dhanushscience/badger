@@ -26,6 +26,7 @@ Badger looks for new versions here about twice a day and tells you when there is
 - Reminders, alarms with Honey, a daily summary, and a morning alarm that leads to today's plan and words for how you feel.
 - A month calendar, categories that count what you've done, and a daily quote.
 - Streaks, checklists, timers, places and home screen widgets, each with its own theme.
+- A Honey who knows how things are going, on every page, on the widget and on the app icon: crowned after a week in a row, furious after two days away.
 - Keeps apps you choose closed until a plan is done.
 - Cancels plans when you say so, and tells you when you have one already.
 - Plans that finish with a note, like what you learned today. Say it right on the widget.
