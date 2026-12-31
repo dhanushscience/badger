@@ -53,8 +53,8 @@ if (matchMedia('(hover: hover)').matches && !calm.matches) {
 
 // 06:30, how somebody feels.
 const feelings = {
-  great: ['cheer', "Good. Let's use it before it wears off."], okay: ['idle', 'Okay is plenty. One small thing first.'],
-  low: ['kind', 'Then we do one thing today, and it counts.'], stressed: ['think', "Breathe. I've got the list. You only need the first line."],
+  great: ['sun', "Good. Let's use it before it wears off."], okay: ['idle', 'Okay is plenty. One small thing first.'],
+  low: ['lonely', 'Then we do one thing today, and it counts.'], stressed: ['think', "Breathe. I've got the list. You only need the first line."],
 }
 $$('[data-feel]').forEach(b => {
   b.setAttribute('aria-pressed', false)
@@ -80,7 +80,7 @@ function card([kind, title, when, button, after = 'Added']) {
   for (const [tag, text] of [['small', kind], ['b', title], ['span', when]]) c.append(Object.assign(document.createElement(tag), { textContent: text }))
   if (button) {
     const add = Object.assign(document.createElement('button'), { textContent: button })
-    add.onclick = () => { add.textContent = after; add.disabled = true; splash(add, 7); honey('#ear').set('cool', 1).hop() }
+    add.onclick = () => { add.textContent = after; add.disabled = true; splash(add, 7); honey('#ear').set('cheer', 1).hop() }
     c.append(add)
   }
   return c
@@ -92,11 +92,11 @@ $$('[data-say]').forEach(b => {
     const box = $('.heard'), out = $('.made'), ear = honey('#ear'), mine = ++hearing
     out.replaceChildren()
     box.classList.add('hearing')
-    ear.set('eager')
+    ear.set('listen')
     setTimeout(() => {
       if (mine !== hearing) return
       box.classList.remove('hearing')
-      ear.set('cheer', ear.fill + .1).hop()
+      ear.set('proud', ear.fill + .1).hop()
       out.append(...made[b.dataset.say].map(card))
     }, calm.matches ? 0 : 1300)
   }
@@ -120,14 +120,14 @@ rows.forEach(r => {
     $('#count').textContent = everything ? 'All done!' : `${n} of ${rows.length} done`
     $('#cheer').textContent = everything ? 'Look at you go.' : n ? 'Good going. The jar is filling.' : 'Pick one. Any one.'
     $('.widget').classList.toggle('all', everything)
-    honey('#mini').set(everything ? 'cheer' : n ? 'cool' : 'idle', n / rows.length)
+    honey('#mini').set(everything ? 'cheer' : n ? 'proud' : 'idle', n / rows.length)
     if (done) { honey('#mini').hop(); splash(everything ? $('.widget') : ring, everything ? 22 : 7) }
   }
 })
 
 // 14:20, the guard.
 const guard = [
-  ['angry', 'Nope. First: read ten pages.', "I'll read, okay?"], ['kind', "Take your time. I'm not going anywhere.", 'Done! Ten pages'],
+  ['red', 'Nope. First: read ten pages.', "I'll read, okay?"], ['kind', "Take your time. I'm not going anywhere.", 'Done! Ten pages'],
   ['cheer', 'See? Go on, enjoy your videos.', 'Open Videos again'], ['cool', "Now it's your time. Well earned.", 'Open Videos anyway'],
 ]
 let at = 0
@@ -170,6 +170,8 @@ function ahead() {
   $('#sums').textContent = `${(d * 5).toLocaleString('en')} things done, ${got.length} achievements`
   $('#badge').textContent = new_.name
   $('#how').textContent = new_.how
+  const run = d >= 100 ? 'gold' : d >= 30 ? 'star' : d >= 14 ? 'cool' : d >= 7 ? 'crown' : 'proud'
+  if (honey('#star').wanted !== run) honey('#star').set(run).hop()
   if (last && last !== new_.name) honey('#star').hop()
   last = new_.name
 }
@@ -179,13 +181,20 @@ $$('[data-wall]').forEach(b => b.onclick = () => {
   $$('[data-wall]').forEach(o => o.setAttribute('aria-pressed', o === b))
   $('#poster').className = `poster ${b.dataset.wall}`
 })
-const looks = ['cool', 'eager', 'angry', 'sleep', 'cheer']
+const looks = ['cheer', 'crown', 'cool', 'star', 'gold', 'ghost', 'kind']
 let look = 0
 $('[data-face]').onclick = () => honey('#star').set(looks[look++ % looks.length]).hop()
 
-// The edges drip once they are seen, and the jar at the top fills while the day goes by.
-const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target) } }), { threshold: .08 })
-$$('section, footer').forEach(s => seen.observe(s))
+// Every face of the icon has a whole badger behind it.
+$$('[data-try]').forEach(b => b.onclick = () => {
+  $$('[data-try]').forEach(o => o.setAttribute('aria-pressed', o === b))
+  honey('#actor').set(b.dataset.try).hop()
+  say($('#mood'), b.dataset.words)
+  const r = $('#actor').getBoundingClientRect()
+  if (r.bottom < 80 || r.top > innerHeight - 80) $('#actor').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' })
+})
+
+// The jar at the top fills while the day goes by.
 const jar = $('.jar'), clock = $('.clock'), day = $$('[data-time], [data-day]'), path = $('.path'), walker = $('.walker')
 const minutes = t => { const [h, m] = t.split(':'); return h * 60 + +m }
 function scroll() {
@@ -198,7 +207,7 @@ function scroll() {
   path.style.setProperty('--way', way.toFixed(4))
   if (!calm.matches) walker.style.setProperty('--step', `${(Math.sin(scrollY / 34) * 7).toFixed(1)}deg`)
   const filled = Math.round(way * 10) / 10
-  if (honey('#walker').fill !== filled) honey('#walker').set('eager', filled)
+  if (honey('#walker').fill !== filled) honey('#walker').set('ahead', filled)
   const i = day.reduce((last, s, n) => s.offsetTop <= mid ? n : last, -1), here = day[Math.max(0, i)], next = day[i + 1], from = here.dataset.time ? minutes(here.dataset.time) : 0
   // It stands still while somebody reads, and runs on towards the next part.
   const part = i < 0 || !next ? 0 : Math.max(0, (mid - here.offsetTop) / here.offsetHeight * 3 - 2)
