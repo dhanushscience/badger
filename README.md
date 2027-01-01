@@ -30,7 +30,7 @@ Badger looks for new versions here about twice a day and tells you when there is
 - Keeps apps you choose closed until a plan is done.
 - Cancels plans when you say so, and tells you when you have one already.
 - Plans that finish with a note, like what you learned today. Say it right on the widget.
-- Levels, 39 achievements and a look back on your year, to share as a picture.
+- Levels, 50 achievements, each with a little animated scene of its own, and a look back on your year, to share as a picture.
 - Parental control: homework only a PIN can tick.
 
 Your plans and notes stay on your phone. There is no account. While a Gemini key is saved, what you say goes to Google's Gemini as a recording, and so do the words you type to have them planned the names and times of up to 40 of your plans, and the topics you pick for quotes. Badger tells you before the first recording, and More → Voice has a switch to send only the words.
