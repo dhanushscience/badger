@@ -1,5 +1,5 @@
-import { Honey } from './honey.js'
-import { nectar } from './nectar.js'
+import { Honey } from './honey.js?2'
+import { nectar } from './nectar.js?2'
 
 const $ = (q, from = document) => from.querySelector(q), $$ = (q, from = document) => [...from.querySelectorAll(q)]
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
