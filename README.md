@@ -16,7 +16,13 @@ If a switch in the phone's settings is grey, open Badger's App info, tap the thr
 
 ## Updates
 
-Badger looks for new versions here about twice a day and tells you when there is one. Tap Update in the app. Your plans stay on your phone.
+Badger looks for new versions here about twice a day and tells you when there is one. Tap Update in the app, and keep it open until the download is done. Your plans stay on your phone.
+
+**If Update does nothing:**
+
+1. The first time, Android opens a page where you allow Badger to install its update. Allow it, go back, and tap Update again.
+2. On newer Samsung phones, Auto Blocker stops every app that isn't from a store. Switch it off under Settings → Security and privacy → Auto Blocker, update Badger, and switch it on again.
+3. Or download the newest `.apk` from the link above and open it. It goes over the old one. Don't uninstall Badger first, because that deletes your plans.
 
 ## What it does
 
