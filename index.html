@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Badger: say it, do it, Honey makes sure</title>
-<meta name="description" content="Badger is a planner for Android that you talk to. Say a plan or an idea, and Honey the honey badger reminds you, cheers for you and doesn't back down. Free, without an account.">
-<meta name="theme-color" content="#FFBF1A">
+<title>Badger: you were going to, and you did</title>
+<meta name="description" content="Badger is a planner for Android that you talk to. Say what you were going to do, and Honey the honey badger makes sure it happens. Free, without an account.">
+<meta name="theme-color" content="#163A8F">
 <link rel="canonical" href="https://dhanushscience.github.io/badger/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Say it. Do it. Honey makes sure.">
-<meta property="og:description" content="A planner you talk to, with a honey badger who doesn't back down. Free for Android.">
+<meta property="og:title" content="You were going to call grandma.">
+<meta property="og:description" content="Honey makes sure you do. A planner you talk to, with a honey badger who doesn't back down. Free for Android.">
 <meta property="og:image" content="https://dhanushscience.github.io/badger/img/share.jpg">
 <meta property="og:url" content="https://dhanushscience.github.io/badger/">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,285 +21,158 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
+<i class="lid" aria-hidden="true"></i>
+<i class="glass" aria-hidden="true"></i>
+<canvas id="nectar" aria-hidden="true"></canvas>
 
 <header class="top">
   <a class="name" href="#start">Badger</a>
-  <div class="jar" aria-hidden="true">
-    <span class="clock">06:30</span>
-    <svg viewBox="0 0 60 66"><path class="lid" d="M8 3h44a4 4 0 0 1 0 10H8a4 4 0 0 1 0-10z"/><clipPath id="glass"><path d="M11 15h38q7 5 7 14v22q0 13-13 13H17Q4 64 4 51V29q0-9 7-14z"/></clipPath><g clip-path="url(#glass)"><path class="in" d="M0 15h60v52H0z"/><path class="up" d="M-20 17q10-5 20 0t20 0 20 0 20 0 20 0v60H-20z"/></g></svg>
-  </div>
   <a class="get small" href="https://github.com/dhanushscience/badger/releases/latest" data-get>Download</a>
 </header>
-
-<div class="path" aria-hidden="true"><i class="line"></i><span class="walker"><span data-honey id="walker" data-mood="ahead" data-fill="0"></span></span></div>
 
 <main id="main">
 
 <section id="start" class="hero">
-  <div class="rays" aria-hidden="true"></div>
+  <i class="way" data-way aria-hidden="true"></i>
   <div class="words">
-    <h1>Say it. Do&nbsp;it. <span>Honey makes&nbsp;sure.</span></h1>
-    <p>Badger is a planner you talk to. Behind it sits Honey, a honey badger who remembers for you, cheers for you, and doesn't back down.</p>
-    <div class="act">
-      <a class="get" href="https://github.com/dhanushscience/badger/releases/latest" data-get>Download for Android</a>
-      <a class="more" href="#why">Come along for a year</a>
-    </div>
-    <p class="fine">Free. No account, no ads. <span data-version></span></p>
+    <h1 aria-label="You were going to call grandma."><span aria-hidden="true">You were going to <em id="wish">call grandma.</em></span></h1>
+    <p>A small thing. It never happens by itself. Badger is a planner you talk to, and it comes with somebody who makes sure.</p>
+    <div class="act"><a class="get light" href="https://github.com/dhanushscience/badger/releases/latest" data-get>Download for Android</a></div>
+    <p class="fine">Free. No account, no ads.</p>
   </div>
-  <div class="stage">
-    <p class="says" aria-live="polite">Go on. Poke me.</p>
-    <button class="poke" aria-label="Poke Honey"><span data-honey data-mood="kind" data-fill=".35"></span></button>
-    <i class="puddle" aria-hidden="true"></i>
-  </div>
+  <div class="stage"><span data-honey id="waits" data-mood="kind" data-fill="0"></span></div>
 </section>
 
-<section id="why" class="paper">
-  <div class="why">
-    <h2>A list just waits.</h2>
-    <div class="words">
-      <p>You write it down, you feel better, and on Thursday you find it again. The list never said a word.</p>
-      <p><b>Honey does.</b> Honey rings, asks how it went, keeps the videos shut until you're done, and throws a party when you are. That's the whole idea.</p>
-    </div>
-  </div>
-</section>
-
-<section id="morning" class="sun" data-time="06:30">
-  <p class="leg">Your first day</p>
+<section id="list" class="paper">
+  <i class="drip" aria-hidden="true"></i><i class="way" data-way aria-hidden="true"></i>
   <div class="two">
     <div class="words">
-      <p class="time">06:30</p>
-      <h2>Up you get</h2>
-      <p>The morning alarm doesn't throw a list at you. First it asks how you are, then it shows you the day.</p>
-      <p class="fine">Seven on workdays, eight on Saturday, half past nine on Sunday. Every day can have its own time.</p>
-      <fieldset class="moods"><legend>How are you feeling?</legend>
-        <button data-feel="great">Great</button><button data-feel="okay">Okay</button><button data-feel="low">Low</button><button data-feel="stressed">Stressed</button>
-      </fieldset>
+      <h2>Your list said nothing.</h2>
+      <p>It never does. You write it down, you feel better, and three weeks later you find it again.</p>
+      <p><b>You're not lazy. Your list is just quiet.</b></p>
     </div>
-    <div class="stage">
-      <p class="says" id="feel" aria-live="polite">Morning. Be honest, I can take it.</p>
-      <span data-honey id="feeler" data-mood="ring" data-fill=".3"></span>
-    </div>
+    <ul class="old">
+      <li><b>Call grandma</b><span>3 weeks ago</span></li>
+      <li><b>Read before bed</b><span>since October</span></li>
+      <li><b>Drink more water</b><span>always</span></li>
+      <li><b>Send Asha the photos</b><span>oh no</span></li>
+    </ul>
   </div>
 </section>
 
-<section id="say" class="paper" data-time="09:10">
+<section id="say" class="sun">
+  <i class="drip" aria-hidden="true"></i><i class="way" data-way aria-hidden="true"></i>
   <div class="two turn">
     <div class="words">
-      <p class="time">09:10</p>
-      <h2>Just say it</h2>
-      <p>Tap the microphone and talk like you always talk. Something to do becomes a reminder. A thought stays a note. And if there's a task hiding in the thought, Honey suggests it.</p>
-      <p>Changed your mind? Say that too. Honey finds the plan and asks before it goes, and tells you when you have something already.</p>
-      <p class="fine">Also from the locked screen, without opening anything.</p>
+      <h2>Honey isn't quiet.</h2>
+      <p>This is Honey, a honey badger. There's hardly a more stubborn animal, and this one is on your side.</p>
+      <p>Say it once, the way you'd tell a friend. Honey writes it down and won't forget.</p>
     </div>
     <div class="talk">
       <div class="lines" role="group" aria-label="Pick a sentence">
-        <button data-say="0">"Remind me to call the dentist tomorrow at ten."</button>
+        <button data-say="0">"Remind me to call grandma at six."</button>
         <button data-say="1">"An app where neighbours swap seeds!"</button>
         <button data-say="2">"I met Asha. She wants the photos by Monday."</button>
-        <button data-say="3">"Cancel the dentist."</button>
       </div>
       <div class="heard">
-        <span data-honey id="ear" data-mood="write" data-fill=".45"></span>
+        <span data-honey id="ear" data-mood="write" data-fill=".1"></span>
         <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="made" aria-live="polite"><p class="hint">Pick a sentence. I'm all ears.</p></div>
+        <div class="made" aria-live="polite"><p class="hint">Go on, pick one. I'm all ears.</p></div>
       </div>
       <p class="fine">Examples. In the app, Google's Gemini does the listening, with your own free key.</p>
     </div>
   </div>
 </section>
 
-<section id="tick" class="mint" data-time="12:40">
+<section id="guard" class="red">
+  <i class="drip" aria-hidden="true"></i><i class="way" data-way aria-hidden="true"></i>
   <div class="two">
     <div class="words">
-      <p class="time">12:40</p>
-      <h2>One tap, done</h2>
-      <p>Your day sits on the home screen. Tap a plan and it's ticked, tap your water and the glass fills. The app can stay closed.</p>
-      <p class="fine">Go ahead, this one works.</p>
-    </div>
-    <div class="widget" role="group" aria-label="Badger's widget, to try out">
-      <div class="banner"><div><strong id="count">0 of 4 done</strong><span id="cheer" aria-live="polite">Pick one. Any one.</span></div><span data-honey id="mini" data-mood="idle" data-fill="0"></span></div>
-      <button class="row" aria-pressed="false"><b>Send the slides</b><small>11:00</small><i class="ring"></i></button>
-      <button class="row" aria-pressed="false"><b>Call grandma</b><small class="late"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"/></svg>From yesterday</small><i class="ring"></i></button>
-      <button class="row" data-of="4" aria-pressed="false"><b>Drink water</b><small>0 of 4 glasses</small><i class="ring"></i></button>
-      <button class="row" aria-pressed="false"><b>Read ten pages</b><small>21:30</small><i class="ring"></i></button>
-    </div>
-  </div>
-</section>
-
-<section id="guard" class="red" data-time="14:20">
-  <div class="two turn">
-    <div class="words">
-      <p class="time">14:20</p>
-      <h2>Not so fast</h2>
-      <p>You know which app eats your afternoon. Ask Honey to guard it, and it stays shut until your plan is done.</p>
-      <p class="fine">Lending your phone to a child? Homework can wait for your PIN before it counts.</p>
+      <p class="time">Six o'clock.</p>
+      <h2>And there's this one video.</h2>
+      <p>You know the app, and you know how the evening goes. So does Honey, and keeps that app shut until you've done what you said.</p>
       <div class="act"><button class="get light" id="try">Open Videos anyway</button></div>
     </div>
     <div class="stage">
       <p class="says" id="no" aria-live="polite">I'm just standing here.</p>
-      <span data-honey id="bouncer" data-mood="cool" data-fill=".6"></span>
+      <span data-honey id="bouncer" data-mood="cool" data-fill=".1"></span>
     </div>
   </div>
 </section>
 
-<section id="evening" class="paper" data-time="18:30">
-  <div class="words mid">
-    <p class="time">18:30</p>
-    <h2>Shoes on</h2>
-    <p>A notification taps you on the shoulder. An alarm rings until you answer. At the gym or the shop, the right plan shows up when you arrive.</p>
-  </div>
-  <ul class="phones">
-    <li><img src="img/alarm.webp" width="620" height="1343" loading="lazy" alt="An alarm for the gym with Honey ringing a clock, and the buttons Let's do it, Already done and Snooze."><p><b>Alarms with a face.</b> Honey rings the clock. Eight looks, a photo of your own among them, and a snooze that Honey remembers.</p></li>
-    <li><img src="img/timer.webp" width="620" height="1343" loading="lazy" alt="A countdown with a ring of honey around the time that is left."><p><b>A timer you turn.</b> Countdown, stopwatch, or rounds with breaks.</p></li>
-    <li><img src="img/today.webp" width="620" height="1343" loading="lazy" alt="The page Today: Honey with a jar on honey yellow, and below it the plans of the day with their categories and streaks."><p><b>One page for today.</b> Tasks, habits and what's still open from yesterday.</p></li>
-  </ul>
-</section>
-
-<section id="night" class="night" data-time="22:00">
-  <div class="two">
+<section id="call" class="mint">
+  <i class="drip" aria-hidden="true"></i><i class="way" data-way aria-hidden="true"></i>
+  <div class="two turn">
     <div class="words">
-      <p class="time">22:00</p>
-      <h2>Good day. Good&nbsp;night.</h2>
-      <p>Some plans end with a question. You read ten pages, so what stuck? Write it or say it, and only then it's done. A month later you have a small book of your own.</p>
-      <form class="learn"><label for="learned">What did I learn today?</label><div><input id="learned" maxlength="90" autocomplete="off" placeholder="Honey never spoils"><button class="get light">Done</button></div><p class="fine" id="kept" aria-live="polite">Try it. What you type stays on this page.</p></form>
-      <span data-honey class="asleep" data-mood="sleep" data-fill="1"></span>
+      <h2>So you call.</h2>
+      <p>She picks up on the second ring. You talk for an hour, and nobody mentions the three weeks.</p>
+      <p>Then one tap on your home screen, and it's done. Try it.</p>
     </div>
-    <img class="phone" src="img/habit.webp" width="620" height="1343" loading="lazy" alt="The page of the habit Read ten pages, with a streak of 23 days and a month full of golden days.">
-  </div>
-</section>
-
-<section id="month" class="violet" data-day="30">
-  <p class="leg">Your first month, and on</p>
-  <div class="two">
-    <div class="words">
-      <p class="time">Day <span id="day">30</span></p>
-      <h2>You're a <span id="rank">Digger</span> now</h2>
-      <p>Every tick gives points, and points make levels. There are 50 achievements to dig up, each with a little animated scene of its own. Say you get five things done a day. Where would you be?</p>
-      <label class="slide">Drag to any day of your first year<input type="range" id="days" min="1" max="365" value="30"></label>
-      <p class="sum" aria-live="polite"><b id="level">Level 7</b> <span id="sums"></span></p>
-    </div>
-    <div class="share">
-      <figure class="poster sunny" id="poster"><figcaption><small>Achievement unlocked</small><strong id="badge">Full moon</strong><span id="how">30 days in a row.</span></figcaption><span data-honey id="star" data-mood="star" data-fill="1"></span></figure>
-      <div class="brush" role="group" aria-label="Dress up the picture"><button data-wall="sunny" aria-pressed="true" aria-label="Sunny"></button><button data-wall="meadow" aria-pressed="false" aria-label="Meadow"></button><button data-wall="dusk" aria-pressed="false" aria-label="Night"></button><button data-face aria-label="Change Honey's face">Honey's face</button></div>
-      <p class="fine">In the app it goes to your story, your status or your feed.</p>
+    <div class="widget" role="group" aria-label="Badger's widget, to try out">
+      <div class="banner"><div><strong id="count">0 of 1 done</strong><span id="cheer" aria-live="polite">Well? How was she?</span></div><span data-honey id="mini" data-mood="idle" data-fill=".1"></span></div>
+      <button class="row" aria-pressed="false"><b>Call grandma</b><small>18:00</small><i class="ring"></i></button>
     </div>
   </div>
 </section>
 
-<section id="year" class="peach" data-day="365">
-  <p class="leg">The whole year</p>
-  <div class="words mid">
-    <p class="time">Day 365</p>
-    <h2>Your year, in a jar</h2>
-    <p>In the last days of December, Honey opens the jar and tells you your year: what you did most, your busiest month, your longest run. Keep it, or show it off.</p>
+<section id="days" class="days">
+  <i class="drip" aria-hidden="true"></i>
+  <div class="hold">
+    <p class="lead">One drop isn't much. But tomorrow there's another one.</p>
+    <p class="count"><span>Day</span><b id="day">1</b></p>
+    <i class="way" data-way data-stay aria-hidden="true"></i>
+    <p class="then" id="then">You called grandma.</p>
+    <p class="fine">There are surprises on the way. We won't spoil them.</p>
   </div>
-  <ul class="phones tales">
-    <li><img src="img/year-1.webp" width="540" height="960" loading="lazy" alt="A picture from Badger: My 2026, 173 things done on 95 days."></li>
-    <li><img src="img/year-2.webp" width="540" height="960" loading="lazy" alt="A picture from Badger: Health is where I got the most done, with bars for Health, Study and Home."></li>
-    <li><img src="img/year-3.webp" width="540" height="960" loading="lazy" alt="A picture from Badger with the whole year: things done, the longest run and the busiest month."></li>
-  </ul>
-  <p class="mid fine">Example pictures, straight from the app.</p>
+  <ol class="told"><li>Day 1: You called grandma.</li><li>Day 7: Grandma calls you now.</li><li>Day 30: The book is finished.</li><li>Day 100: You haven't said "I was going to" in a while.</li></ol>
 </section>
 
-<section id="faces" class="paper">
-  <div class="faces">
+<section id="jar" class="full">
+  <i class="drip" aria-hidden="true"></i><i class="way" data-way aria-hidden="true"></i>
+  <h2><span>You were going&nbsp;to.</span> <span>And you&nbsp;did.</span></h2>
+  <div class="honeyed">
+    <i id="surface" aria-hidden="true"></i>
     <div class="two">
-      <div class="words">
-        <h2>Honey feels it, too</h2>
-        <p>Keep going, and Honey gets prouder: on your home screen, in the app, even on the icon. Stay away, and it gets&nbsp;worse.</p>
-        <p class="fine">Tap a face to meet the rest of the badger. One tick in the app always brings Honey back, and gentler nudges are a setting away.</p>
-      </div>
-      <div class="stage">
-        <p class="says" id="mood" aria-live="polite">Pick a face. I've got plenty.</p>
-        <span data-honey id="actor" data-mood="proud" data-fill=".7"></span>
+      <div class="stage"><p class="says" id="deal" aria-live="polite">That was one jar. Yours is next.</p><span data-honey id="glad" data-mood="idle" data-fill=".2"></span></div>
+      <div class="words" id="get">
+        <h3>What were you going to do?</h3>
+        <form class="ask-me"><label class="skip" for="promise">What were you going to do?</label><input id="promise" maxlength="60" autocomplete="off" placeholder="Call grandma"><button class="get">Tell Honey</button></form>
+        <p class="fine">What you type stays on this page.</p>
+        <div class="act"><a class="get light" href="https://github.com/dhanushscience/badger/releases/latest" data-get>Download for Android</a></div>
+        <ol class="steps">
+          <li>Download it on your phone and open the file.</li>
+          <li>Android asks once whether your browser may install apps. Allow it, and tap Install.</li>
+          <li>Say hello to Honey.</li>
+        </ol>
+        <p class="fine">Free. No account, no ads. Android 8 or newer. <span data-version></span></p>
       </div>
     </div>
-    <h3>When you keep going</h3>
-    <ul class="row5">
-      <li><button data-try="proud" data-words="Three days! Look at us."><img src="img/faces/roll.webp" width="320" height="320" loading="lazy" alt=""><b>Proud</b><span>3 days in a row</span></button></li>
-      <li><button data-try="crown" data-words="A whole week. Bow, please."><img src="img/faces/crown.webp" width="320" height="320" loading="lazy" alt=""><b>Crowned</b><span>7 days</span></button></li>
-      <li><button data-try="cool" data-words="Two weeks. No big deal. Okay, a big deal."><img src="img/faces/shades.webp" width="320" height="320" loading="lazy" alt=""><b>Too cool</b><span>14 days</span></button></li>
-      <li><button data-try="star" data-words="Thirty days! I see stars!"><img src="img/faces/legend.webp" width="320" height="320" loading="lazy" alt=""><b>Star-eyed</b><span>30 days</span></button></li>
-      <li><button data-try="gold" data-words="A hundred days. I am literally gold."><img src="img/faces/gold.webp" width="320" height="320" loading="lazy" alt=""><b>Solid gold</b><span>100 days</span></button></li>
-    </ul>
-    <h3>When you stay away</h3>
-    <ul class="row5">
-      <li><button data-try="red" data-words="Two days. I'm not angry. I'm FURIOUS."><img src="img/faces/red.webp" width="320" height="320" loading="lazy" alt=""><b>Furious</b><span>2 days away</span></button></li>
-      <li><button data-try="pale" data-words="I don't feel so good."><img src="img/faces/pale.webp" width="320" height="320" loading="lazy" alt=""><b>Ill</b><span>3 days away</span></button></li>
-      <li><button data-try="dusty" data-words="Don't mind the spider. We're friends now."><img src="img/faces/dusty.webp" width="320" height="320" loading="lazy" alt=""><b>Dusty</b><span>5 days away</span></button></li>
-      <li><button data-try="bones" data-words="Still waiting. Just bones now."><img src="img/faces/bones.webp" width="320" height="320" loading="lazy" alt=""><b>Bare bones</b><span>a week away</span></button></li>
-      <li><button data-try="ghost" data-words="Boo. It's only me. One tick, please?"><img src="img/faces/ghost.webp" width="320" height="320" loading="lazy" alt=""><b>Ghost</b><span>two weeks away</span></button></li>
+  </div>
+</section>
+
+<section id="dig" class="deep">
+  <div class="dig">
+    <h2>Dig a little deeper</h2>
+    <p>Notes you write on like paper. Habits, projects, places, a timer. And in the last days of December, your whole year as a story. The rest you'll have to find yourself. Honey did.</p>
+    <ul class="fan">
+      <li><img src="img/habits.webp" width="620" height="1378" loading="lazy" alt="Habits in Badger: 5 days in a row, with five of seven drops of honey filled."></li>
+      <li><img src="img/today.webp" width="620" height="1378" loading="lazy" alt="Today in Badger: Honey with a jar on honey yellow, and the plans of the day."></li>
+      <li><img src="img/note.webp" width="620" height="1378" loading="lazy" alt="A note in Badger, with coloured words and an action item that is ticked."></li>
     </ul>
   </div>
-</section>
-
-<section id="bag" class="paper">
-  <div class="bag">
-    <h2>Also in the backpack</h2>
-    <ul>
-      <li><b>Projects.</b> Something bigger, with its own tasks, a timeline and a bar that fills up.</li>
-      <li><b>A free day.</b> Say "when I'm free", and Honey finds the day with the most room.</li>
-      <li><b>Places.</b> A plan that only counts at the gym.</li>
-      <li><b>Checklists and amounts.</b> Eight glasses, twenty minutes, or five things to pack.</li>
-      <li><b>Calendar and history.</b> Every habit has its month, its streak and its score.</li>
-      <li><b>Categories and lists.</b> See only what matters right now.</li>
-      <li><b>Notes.</b> What crossed your mind, and a logbook of all you learned. Search finds any word.</li>
-      <li><b>A recycle bin.</b> What you delete by mistake waits there for 30 days.</li>
-      <li><b>Words for how you feel.</b> A quote from people you like.</li>
-      <li><b>Your colours.</b> Light, dark, black, and a widget with a look of its own.</li>
-      <li><b>Backups.</b> Every day by itself, in your phone's Documents folder.</li>
-    </ul>
-    <p>You don't have to learn all that at once. Honey shows you one new trick every other day.</p>
-  </div>
-</section>
-
-<section id="trust" class="blank">
-  <div class="words mid">
-    <h2>What you tell Honey</h2>
-    <p>Badger has no server and no account. So here is all of it, in plain words.</p>
-  </div>
-  <div class="trust">
-    <div><h3>Stays on your phone</h3><p>Your plans, projects, notes, habits, places, categories, and how you said you feel. Badger saves a backup to your Documents folder every day, unless you switch that off. One button deletes everything.</p></div>
-    <div><h3>Goes to Google, if you add a key</h3><p>With your own Gemini key, what you say goes to Google to be written down and sorted, along with the names of your categories and projects, the names and times of up to 40 plans, and your topics for quotes. On the free tier, people there may hear it. Badger asks before the first recording, and one switch turns it off.</p></div>
-    <div><h3>Works without any of that</h3><p>Type your plans, or keep a Gemma model on the phone and plan by talking without the internet, on phones with 6 GB of memory or more.</p></div>
-  </div>
-  <p class="mid fine"><a href="privacy.html">Read the whole privacy policy</a></p>
-</section>
-
-<section id="get" class="hero last">
-  <div class="rays" aria-hidden="true"></div>
-  <div class="stage"><button class="poke" aria-label="Poke Honey"><span data-honey data-mood="hello" data-fill="0"></span></button><i class="puddle" aria-hidden="true"></i></div>
-  <div class="words">
-    <h2>Day one is today</h2>
-    <p>Your jar is still empty. Give Honey one small thing to hold you to, and see what tomorrow looks like.</p>
-    <p class="laptop">Badger lives on your phone. Open <b>dhanushscience.github.io/badger</b> there.</p>
-    <div class="act"><a class="get" href="https://github.com/dhanushscience/badger/releases/latest" data-get>Download for Android</a></div>
-    <ol class="steps">
-      <li>Download the file on your phone.</li>
-      <li>Open it. Android asks once whether your browser may install apps. Allow it, and tap Install.</li>
-      <li>Say hello to Honey.</li>
-    </ol>
-    <p class="fine">Android 8 or newer. <span data-version></span></p>
-  </div>
-</section>
-
-<section id="ask" class="paper">
   <div class="ask">
-    <h2>Before you ask</h2>
+    <h3>Before you ask</h3>
     <details><summary>What does it cost?</summary><p>Nothing. There are no ads, no trial and nothing to buy.</p></details>
-    <details><summary>Do I need a Gemini key?</summary><p>No. Everything except planning by talking works without one. The key is free, you make it with your own Google account, and it stays encrypted on your phone. A Gemma model on the phone is the other way.</p></details>
-    <details><summary>How do updates work?</summary><p>Badger looks for a new version about twice a day and shows a card when there is one. Tap Update, and your plans stay where they are.</p></details>
-    <details><summary>Will it nag me?</summary><p>A little, if you let it. A stubborn Honey asks up to three times a day until something is ticked, and never after 10 PM. You can make it gentle, with one nudge a day at most, or switch it off.</p></details>
-    <details><summary>What happens when I miss a day?</summary><p>The streak starts again, and what you reached stays yours. A day you skip on purpose doesn't break anything.</p></details>
-    <details><summary>Is there one for the iPhone?</summary><p>Not to download yet. For now, Badger is for Android.</p></details>
-    <details><summary>Where do I send ideas and problems?</summary><p>To the <a href="https://github.com/dhanushscience/badger/issues">issues page on GitHub</a>. Say it the way you'd say it to Honey.</p></details>
+    <details><summary>Who can see my plans?</summary><p>You. Badger has no server and no account, and everything stays on your phone. Only if you add your own Gemini key, what you say goes to Google to be written down and sorted, along with the names of your categories and projects and up to 40 plans. On the free tier, people there may hear it. Badger asks before the first recording. <a href="privacy.html">All of it in the privacy policy</a></p></details>
+    <details><summary>Do I need that Gemini key?</summary><p>No. Everything except planning by talking works without one. The key is free, and you make it with your own Google account. Phones with 6 GB of memory or more can also keep a model on the phone and do it without the internet.</p></details>
+    <details><summary>Will it nag me?</summary><p>A little, if you let it, and never after 10 PM. You can make Honey gentle, or switch the nudges off.</p></details>
+    <details><summary>What if I miss a day?</summary><p>Then you miss a day. What you reached stays yours, and one tick brings Honey back.</p></details>
+    <details><summary>Is there one for the iPhone?</summary><p>Not yet. For now, Badger is for Android.</p></details>
   </div>
+  <footer>
+    <p><a href="https://github.com/dhanushscience/badger/releases">All versions</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/dhanushscience/badger/issues">Ideas and problems</a></p>
+  </footer>
 </section>
 </main>
-
-<footer>
-  <p class="big">Say it.</p>
-  <p><a href="https://github.com/dhanushscience/badger/releases">All versions</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/dhanushscience/badger/issues">Questions</a></p>
-</footer>
 </body>
 </html>

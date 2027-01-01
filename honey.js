@@ -10,16 +10,17 @@ const wave = (t, times = 1) => sin(t * times * 2 * PI)
 const clamp = (v, a = 0, b = 1) => max(a, min(b, v))
 
 const CASTS = {
-  idle: {}, cheer: { eyes: 'happy', tilt: -4, left: 1, right: 1 }, proud: { eyes: 'happy', tilt: 6 }, kind: { tilt: -5, look: [9, -3], right: 1 },
-  sleep: { coat: 'night', eyes: 'asleep', mouth: 'smile', tilt: 11 }, eager: { look: [8, -4], pupil: 1.19, big: 1.07 }, think: { mouth: 'flat', tilt: 5, look: [11, -13] },
-  lonely: { mouth: 'sad', tilt: 9, look: [2, 11], lids: [-9, -6] }, cool: { eyes: 'shades', mouth: 'smirk', tilt: -8, arms: 'crossed' },
-  angry: { mouth: 'grit', tilt: 4, look: [6, 8], arms: 'fists', lids: [-6, 11], pupil: .76 }, crown: { mouth: 'smirk', look: [8, -1], arms: 'hip', small: .92 },
-  star: { coat: 'star', eyes: 'star', tilt: -4, left: 1, right: 1, jar: false }, gold: { coat: 'gold', tilt: -5, look: [9, -3], right: 1 },
-  list: { look: [6, 4], arms: 'paper', prop: 'paper' }, write: { mouth: 'smirk', tilt: -5, look: [9, -5], arms: 'hip' }, clock: { mouth: 'smile', look: [3, 8], arms: 'clock', prop: 'clock' },
-  ring: { tilt: 5, look: [3, -2], arms: 'clock', prop: 'clock', pupil: 1.19, big: 1.07 }, listen: { tilt: -9, look: [7, -3], arms: 'listen', pupil: 1.19, big: 1.07 },
-  hello: { tilt: -6, look: [8, -1], arms: 'hip' }, sun: { eyes: 'happy', tilt: -5, left: 1, right: 1, jar: false }, back: { mouth: 'smile', tilt: 0 }, ahead: {},
-  red: { coat: 'red', mouth: 'grit', tilt: 4, look: [6, 8], arms: 'fists', lids: [-6, 11], pupil: .76, small: .97 }, pale: { coat: 'ill', mouth: 'sad', tilt: 9, look: [4, 9], arms: 'belly', lids: [-1, -5] },
-  dusty: { coat: 'dusty', mouth: 'flat', tilt: 7, look: [12, 9], arms: 'hang', lids: [-4, 1.5] }, bones: { coat: 'bones', eyes: 'own', tilt: -4, jar: false }, ghost: { coat: 'ghost', eyes: 'own', tilt: -4, jar: false, small: .9 },
+  idle: {},
+  cheer: { eyes: 'happy', tilt: -4, left: 1, right: 1 },
+  proud: { eyes: 'happy', tilt: 6 },
+  kind: { tilt: -5, look: [9, -3], right: 1 },
+  eager: { look: [8, -4], pupil: 1.19, big: 1.07 },
+  think: { mouth: 'flat', tilt: 5, look: [11, -13] },
+  cool: { eyes: 'shades', mouth: 'smirk', tilt: -8, arms: 'crossed' },
+  angry: { mouth: 'grit', tilt: 4, look: [6, 8], arms: 'fists', lids: [-6, 11], pupil: .76 },
+  write: { mouth: 'smirk', tilt: -5, look: [9, -5], arms: 'hip' },
+  listen: { tilt: -9, look: [7, -3], arms: 'listen', pupil: 1.19, big: 1.07 },
+  hello: { tilt: -6, look: [8, -1], arms: 'hip' },
 }
 for (const m in CASTS) CASTS[m] = { coat: 'grey', eyes: 'open', mouth: 'open', tilt: -3, look: [8, 2], left: 0, right: 0, pupil: 1, big: 1, small: 1, jar: !CASTS[m].arms, ...CASTS[m] }
 const TINTS = { red: ['#2A0605', '#F2501C', '#FF9A3A', '#D9381F', '#FF6A3A'], ill: ['#150C1E', '#8E3A9A', '#D07ADA', '#8FB07A', '#B9D3A0'], dusty: ['#0B0C10', '#F08A1C', '#FFC25A', '#857E74', '#ABA498'], gold: ['#0B0C10', '#F08A1C', '#FFC25A', '#F9B01C', '#FFD65A'], grey: ['#0B0C10', '#F08A1C', '#FFC25A', '#3B3E4C', '#5A5F73'] }
