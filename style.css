@@ -52,13 +52,13 @@ main > section { position: relative; padding: clamp(150px, 17vw, 260px) var(--si
 .new { animation: pop .45s var(--bounce) }
 @keyframes pop { from { transform: scale(.7); opacity: 0 } }
 
-.hero { min-height: min(100svh, 1100px); padding-top: 130px; padding-bottom: 110px; display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 30px; background: linear-gradient(#163A8F, #1C68B9 60%, #2C9CCB); color: #fff }
+.hero { min-height: min(100svh, 1100px); padding-top: 130px; padding-bottom: 110px; display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 30px; background: linear-gradient(#163A8F, #1A5FAE 60%, #1F78AC); color: #fff }
 .hero .way { left: calc(100% - (100% - 2 * var(--side)) * .222 - var(--side)); top: 24% }
 .hero h1 em { font-style: normal; color: var(--honey); display: block } .hero h1 .in, .hero h1 em.in { animation: drop .7s var(--bounce) }
 @keyframes drop { from { transform: translateY(-.45em); opacity: 0 } }
 .hero p { max-width: 25em } .hero .stage { align-self: end } .hero .stage [data-honey] { width: min(36vw, 56svh, 560px) }
 
-.paper { --from: #2C9CCB; background: #fff } .paper .way { left: 50% }
+.paper { --from: #1F78AC; background: #fff } .paper .way { left: 50% }
 .old { list-style: none; padding: 0; display: grid; gap: 14px; font-size: 1.08em }
 .old li { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; padding: 20px 26px; border-radius: 22px; background: var(--cloud); color: var(--soft) } .old b { font-weight: 700 } .old span { font-size: .82em; white-space: nowrap }
 .old li:nth-child(2) { margin-left: 5% } .old li:nth-child(3) { margin-left: 10% } .old li:nth-child(4) { margin-left: 15% }
@@ -86,13 +86,13 @@ main > section { position: relative; padding: clamp(150px, 17vw, 260px) var(--si
 /* A hundred days, from the night into the morning, while the page stands still. */
 main > .days { --from: #CDEFD3; background: #1B1450; padding: 0; height: 380vh } .days .drip { z-index: 2 }
 .hold { position: sticky; top: 0; height: 100svh; overflow: hidden; color: #fff; text-align: center; display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center; align-content: center; padding: clamp(130px, 17svh, 190px) 24px clamp(40px, 7svh, 80px); background: linear-gradient(#14173F, #2B2A7A) }
-.hold::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#4A2386, #A8326E 58%, #E2603C); opacity: var(--way, 0) }
+.hold::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#4A2386, #A8326E 58%, #C4472D); opacity: var(--way, 0) }
 .hold > * { position: relative } .hold .way { position: absolute; top: 58%; left: 50% }
 .lead { font-weight: 650; max-width: 22em; font-size: 1.1em } .count { align-self: start; margin-top: 2svh; display: flex; align-items: baseline; gap: .18em; font-size: clamp(64px, 11vw, 150px) } .count span { font-size: .5em } .count b { font-weight: 400; color: var(--honey); font-variant-numeric: tabular-nums }
-.then { font: 400 clamp(30px, 4vw, 60px)/1.08 var(--fat); max-width: 14em; min-height: 2.2em; text-wrap: balance; display: grid; align-content: end } .hold .fine { margin-top: 1.2em; opacity: .9 }
+.then { font: 400 clamp(30px, 4vw, 60px)/1.08 var(--fat); max-width: 14em; min-height: 2.2em; text-wrap: balance; display: grid; align-content: end } .hold .fine { margin-top: 1.2em }
 .told { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 
-main > .full { --from: #E2603C; background: #FFE3A8; padding: clamp(190px, 22vw, 320px) 0 0; text-align: center } .full > h2 { padding: 0 var(--side); font-size: clamp(56px, 7.6vw, 132px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(150px, 17vw, 270px); max-width: 1500px; margin: 0 auto } .full > h2 span:first-child { text-align: right } .full > h2 span:last-child { text-align: left; align-self: end } .full .way { top: 300px }
+main > .full { --from: #C4472D; background: #FFE3A8; padding: clamp(190px, 22vw, 320px) 0 0; text-align: center } .full > h2 { padding: 0 var(--side); font-size: clamp(56px, 7.6vw, 132px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(150px, 17vw, 270px); max-width: 1500px; margin: 0 auto } .full > h2 span:first-child { text-align: right } .full > h2 span:last-child { text-align: left; align-self: end } .full .way { top: 300px }
 .honeyed { position: relative; margin-top: clamp(230px, 46svh, 430px); background: linear-gradient(var(--nectar) 60%, #EE9208); padding: clamp(120px, 12vw, 180px) var(--side) 90px; text-align: left } #surface { position: absolute; top: 0 }
 .honeyed .stage [data-honey] { width: min(100%, 56svh, 480px) }
 .ask-me { display: flex; gap: 10px; margin-top: 1em } .ask-me input { font: inherit; font-weight: 650; flex: 1; min-width: 0; min-height: 62px; padding: 10px 26px; border-radius: 99px; border: 0; background: #fff; color: var(--ink) } .ask-me input::placeholder { color: #6A707A; font-weight: 500 } .honeyed .words > .fine { margin-top: .6em }

@@ -98,7 +98,8 @@ export function nectar(canvas, { where, more, edges, land, watch }) {
 
     // The drop follows the reader like something heavy: late, and it swings past a little.
     const base = clamp(w * .05, 17, 32) * (want.size || 1)
-    if (!drop.here) Object.assign(drop, { x: want.x, y: want.y, here: true })
+    // It grows out of what hangs there, unless the page opens further down.
+    if (!drop.here) Object.assign(drop, { x: want.x, y: want.hangs ? top : want.y, here: true })
     const out = soft(clamp((t - .5) / 2.2))
     const tx = want.x, ty = mix(top, want.y, want.hangs ? out : 1)
     const pull = want.hangs ? 60 : 38, slow = want.hangs ? 13 : 9

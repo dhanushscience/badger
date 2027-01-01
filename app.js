@@ -11,7 +11,7 @@ let drop = null
 
 // What people were going to do. It ends with grandma, whose story this is.
 if (!calm.matches) {
-  const wishes = ['read more.', 'start on Monday.', 'drink more water.', 'call grandma.'], box = $('#wish')
+  const wishes = ['read more.', 'sleep more.', 'go running.', 'call grandma.'], box = $('#wish')
   let i = 0
   const next = () => { box.classList.remove('in'); void box.offsetWidth; box.textContent = wishes[i]; box.classList.add('in'); if (++i < wishes.length) setTimeout(next, 1500) }
   next()
