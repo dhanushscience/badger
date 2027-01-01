@@ -154,10 +154,9 @@ measure()
 const drips = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); drips.unobserve(e.target) } }), { rootMargin: '0px 0px -12% 0px' })
 $$('main > section').forEach(s => drips.observe(s))
 
-// Straight to the newest file. Without an answer from GitHub, the buttons lead to its page.
+// Only the name and the size. The buttons lead straight to the file by themselves, as GitHub doesn't always answer.
 fetch('https://api.github.com/repos/dhanushscience/badger/releases/latest').then(r => r.ok ? r.json() : null).then(o => {
   const file = o?.assets?.find(a => a.browser_download_url?.startsWith('https://github.com/dhanushscience/badger/releases/') && a.name.endsWith('.apk'))
   if (!file) return
-  $$('[data-get]').forEach(a => { a.href = file.browser_download_url })
   $$('[data-version]').forEach(e => { e.textContent = `${o.name}, ${Math.round(file.size / 1e6)} MB.` })
 }).catch(() => {})
