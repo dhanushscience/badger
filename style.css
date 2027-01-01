@@ -21,7 +21,6 @@ a.skip:focus { top: 12px }
 /* The page is a jar: a lid, glass on both sides, and honey that is drawn by nectar.js over everything that lies still. */
 .lid { position: absolute; inset: 0 0 auto; z-index: 7; height: 26px; background: repeating-linear-gradient(90deg, rgba(27, 30, 38, .16) 0 2px, transparent 2px 18px), linear-gradient(#FDFEFF, #DCE3EE 45%, #98A5BA); border-radius: 0 0 10px 10px }
 .glass { position: fixed; inset: 0; z-index: 8; pointer-events: none; box-shadow: inset 10px 0 18px -10px rgba(255, 255, 255, .8), inset -10px 0 18px -10px rgba(255, 255, 255, .65) }
-.glass::before { content: ''; position: absolute; left: 7px; top: 9vh; width: 5px; height: 46vh; border-radius: 9px; background: linear-gradient(rgba(255, 255, 255, .75), rgba(255, 255, 255, 0)) }
 #nectar { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: 6; pointer-events: none; display: none }
 .live #nectar { display: block }
 /* Without it there is a drop at every mark. */
