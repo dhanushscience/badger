@@ -21,7 +21,7 @@ if (!calm.matches) {
 const made = [
   [['Reminder', 'Call grandma', 'Today, 18:00']],
   [['Note', 'An app where neighbours swap seeds.', "It's in today's notes"]],
-  [['Note', 'I met Maya. She wants the photos by Monday.', "It's in today's notes"], ['Suggested reminder', 'Send Maya the photos', 'Monday, pick a time', 'Add', 'Added']],
+  [['Note', 'I met Lavin, who wants the photos by Monday.', "It's in today's notes"], ['Suggested reminder', 'Send Lavin the photos', 'Monday, pick a time', 'Add', 'Added']],
 ]
 let hearing = 0
 function card([kind, title, when, button, after]) {
